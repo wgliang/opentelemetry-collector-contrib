@@ -1,7 +1,7 @@
 // Copyright The OpenTelemetry Authors
 // SPDX-License-Identifier: Apache-2.0
 
-package tencentcloudapmexporter
+package tencentcloudexporter
 
 import (
 	"context"
@@ -11,12 +11,12 @@ import (
 	"go.opentelemetry.io/collector/component"
 	"go.opentelemetry.io/collector/exporter/exportertest"
 
-	"github.com/open-telemetry/opentelemetry-collector-contrib/exporter/tencentcloudapmexporter/internal/metadata"
+	"github.com/open-telemetry/opentelemetry-collector-contrib/exporter/tencentcloudexporter/internal/metadata"
 )
 
 func TestNewFactory(t *testing.T) {
 	factory := NewFactory()
-	require.Equal(t, component.MustNewType("tencentcloud_apm"), factory.Type())
+	require.Equal(t, component.MustNewType("tencentcloud"), factory.Type())
 
 	cfg := factory.CreateDefaultConfig()
 	require.IsType(t, &Config{}, cfg)

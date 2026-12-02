@@ -1,7 +1,7 @@
 // Copyright The OpenTelemetry Authors
 // SPDX-License-Identifier: Apache-2.0
 
-package tencentcloudapmexporter
+package tencentcloudexporter
 
 import (
 	"context"
@@ -19,7 +19,7 @@ import (
 	"go.opentelemetry.io/collector/pdata/ptrace"
 	"go.opentelemetry.io/collector/pdata/ptrace/ptraceotlp"
 
-	"github.com/open-telemetry/opentelemetry-collector-contrib/exporter/tencentcloudapmexporter/internal/metadata"
+	"github.com/open-telemetry/opentelemetry-collector-contrib/exporter/tencentcloudexporter/internal/metadata"
 )
 
 type capturedRequest struct {

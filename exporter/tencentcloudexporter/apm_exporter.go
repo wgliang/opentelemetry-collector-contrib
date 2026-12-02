@@ -1,7 +1,7 @@
 // Copyright The OpenTelemetry Authors
 // SPDX-License-Identifier: Apache-2.0
 
-package tencentcloudapmexporter // import "github.com/open-telemetry/opentelemetry-collector-contrib/exporter/tencentcloudapmexporter"
+package tencentcloudexporter // import "github.com/open-telemetry/opentelemetry-collector-contrib/exporter/tencentcloudexporter"
 
 import (
 	"bytes"
@@ -72,7 +72,7 @@ func (e *apmExporter) pushTraces(ctx context.Context, td ptrace.Traces) error {
 		}
 		partial := resp.PartialSuccess()
 		if rejected := partial.RejectedSpans(); rejected > 0 {
-			return fmt.Errorf("tencentcloudapm rejected %d spans: %s", rejected, partial.ErrorMessage())
+			return fmt.Errorf("tencentcloud rejected %d spans: %s", rejected, partial.ErrorMessage())
 		}
 		return nil
 	})
@@ -95,7 +95,7 @@ func (e *apmExporter) pushMetrics(ctx context.Context, md pmetric.Metrics) error
 		}
 		partial := resp.PartialSuccess()
 		if rejected := partial.RejectedDataPoints(); rejected > 0 {
-			return fmt.Errorf("tencentcloudapm rejected %d data points: %s", rejected, partial.ErrorMessage())
+			return fmt.Errorf("tencentcloud rejected %d data points: %s", rejected, partial.ErrorMessage())
 		}
 		return nil
 	})
@@ -118,7 +118,7 @@ func (e *apmExporter) pushLogs(ctx context.Context, ld plog.Logs) error {
 		}
 		partial := resp.PartialSuccess()
 		if rejected := partial.RejectedLogRecords(); rejected > 0 {
-			return fmt.Errorf("tencentcloudapm rejected %d log records: %s", rejected, partial.ErrorMessage())
+			return fmt.Errorf("tencentcloud rejected %d log records: %s", rejected, partial.ErrorMessage())
 		}
 		return nil
 	})
@@ -144,7 +144,7 @@ func (e *apmExporter) post(ctx context.Context, path string, body []byte, parse 
 	}
 	if resp.StatusCode < http.StatusOK || resp.StatusCode >= http.StatusMultipleChoices {
 		return consumererror.NewOTLPHTTPError(
-			fmt.Errorf("tencentcloudapm OTLP export failed: %s: %s", resp.Status, strings.TrimSpace(string(data))),
+			fmt.Errorf("tencentcloud OTLP export failed: %s: %s", resp.Status, strings.TrimSpace(string(data))),
 			resp.StatusCode,
 		)
 	}

@@ -1,5 +1,5 @@
-type: tencentcloud_apm
-display_name: TencentCloud APM Exporter
+type: tencentcloud
+display_name: TencentCloud Observability Exporter
 
 status:
   class: exporter

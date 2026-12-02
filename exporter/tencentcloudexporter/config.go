@@ -1,7 +1,7 @@
 // Copyright The OpenTelemetry Authors
 // SPDX-License-Identifier: Apache-2.0
 
-package tencentcloudapmexporter // import "github.com/open-telemetry/opentelemetry-collector-contrib/exporter/tencentcloudapmexporter"
+package tencentcloudexporter // import "github.com/open-telemetry/opentelemetry-collector-contrib/exporter/tencentcloudexporter"
 
 import (
 	"errors"

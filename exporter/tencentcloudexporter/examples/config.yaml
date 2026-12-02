@@ -1,8 +1,13 @@
-# Tencent Cloud APM exporter example.
+# Tencent Cloud Observability (TCOP) OTLP exporter example.
 #
+# The OTLP entry point currently targets APM (and TMP metrics).
 # Obtain the endpoint and token from the Tencent Cloud console:
 #   Tencent Cloud Observability Platform -> Application Performance Management
 #   -> Application list -> Connect application -> OpenTelemetry
+#
+# Other TCOP subproducts use different protocols and are not configured here:
+#   RUM -> aegis-web-sdk in the browser; CLS -> tencentcloudlogserviceexporter;
+#   EventBridge -> PutEvents API (CloudEvents).
 receivers:
   otlp:
     protocols:
@@ -15,7 +20,7 @@ processors:
   batch:
 
 exporters:
-  tencentcloud_apm:
+  tencentcloud:
     # Access point shown in the APM console. Both http and https are supported.
     endpoint: ${env:TENCENTCLOUD_APM_ENDPOINT}
     # Access token shown in the APM console; injected as resource attribute "token".
@@ -38,12 +43,12 @@ service:
     traces:
       receivers: [otlp]
       processors: [batch]
-      exporters: [tencentcloud_apm]
+      exporters: [tencentcloud]
     metrics:
       receivers: [otlp]
       processors: [batch]
-      exporters: [tencentcloud_apm]
+      exporters: [tencentcloud]
     logs:
       receivers: [otlp]
       processors: [batch]
-      exporters: [tencentcloud_apm]
+      exporters: [tencentcloud]

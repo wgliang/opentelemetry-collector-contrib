@@ -81,7 +81,7 @@ module-sets:
       - github.com/open-telemetry/opentelemetry-collector-contrib/exporter/stefexporter
       - github.com/open-telemetry/opentelemetry-collector-contrib/exporter/sumologicexporter
       - github.com/open-telemetry/opentelemetry-collector-contrib/exporter/syslogexporter
-      - github.com/open-telemetry/opentelemetry-collector-contrib/exporter/tencentcloudapmexporter
+      - github.com/open-telemetry/opentelemetry-collector-contrib/exporter/tencentcloudexporter
       - github.com/open-telemetry/opentelemetry-collector-contrib/exporter/tencentcloudlogserviceexporter
       - github.com/open-telemetry/opentelemetry-collector-contrib/exporter/tinybirdexporter
       - github.com/open-telemetry/opentelemetry-collector-contrib/exporter/zipkinexporter

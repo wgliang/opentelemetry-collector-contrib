@@ -1,4 +1,4 @@
-module github.com/open-telemetry/opentelemetry-collector-contrib/exporter/tencentcloudapmexporter
+module github.com/open-telemetry/opentelemetry-collector-contrib/exporter/tencentcloudexporter
 
 go 1.26.0
 
