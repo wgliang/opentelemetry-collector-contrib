@@ -281,6 +281,10 @@ component_management:
     name: exporter_syslog
     paths:
     - exporter/syslogexporter/**
+  - component_id: exporter_tencentcloudapm
+    name: exporter_tencentcloudapm
+    paths:
+    - exporter/tencentcloudapmexporter/**
   - component_id: exporter_tencentcloudlogservice
     name: exporter_tencentcloudlogservice
     paths:

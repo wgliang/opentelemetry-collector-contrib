@@ -82,6 +82,7 @@ body:
       - exporter/stef
       - exporter/sumologic
       - exporter/syslog
+      - exporter/tencentcloudapm
       - exporter/tencentcloudlogservice
       - exporter/tinybird
       - exporter/zipkin

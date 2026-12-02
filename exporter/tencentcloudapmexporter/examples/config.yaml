@@ -1,0 +1,49 @@
+# Tencent Cloud APM exporter example.
+#
+# Obtain the endpoint and token from the Tencent Cloud console:
+#   Tencent Cloud Observability Platform -> Application Performance Management
+#   -> Application list -> Connect application -> OpenTelemetry
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: localhost:4317
+      http:
+        endpoint: localhost:4318
+
+processors:
+  batch:
+
+exporters:
+  tencentcloud_apm:
+    # Access point shown in the APM console. Both http and https are supported.
+    endpoint: ${env:TENCENTCLOUD_APM_ENDPOINT}
+    # Access token shown in the APM console; injected as resource attribute "token".
+    token: ${env:TENCENTCLOUD_APM_TOKEN}
+    # Optional: override the resource attribute key used for the token.
+    # token_attribute_key: token
+    # Optional: additional HTTP headers, TLS settings and timeout are supported
+    # through the standard confighttp client configuration.
+    # headers:
+    #   - name: X-Custom-Header
+    #     value: custom-value
+    timeout: 30s
+    sending_queue:
+      enabled: true
+    retry_on_failure:
+      enabled: true
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [tencentcloud_apm]
+    metrics:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [tencentcloud_apm]
+    logs:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [tencentcloud_apm]
